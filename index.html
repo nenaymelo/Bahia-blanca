@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BahiaBlanca Community — FiveM Roleplay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --red: #e02020;
+    --red-dim: rgba(224,32,32,0.12);
+    --red-border: rgba(224,32,32,0.3);
+    --bg: #080808;
+    --bg1: #0e0e0e;
+    --bg2: #131313;
+    --border: #1e1e1e;
+    --text: #f0f0f0;
+    --muted: #888;
+    --dim: #444;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 52px; height: 64px;
+    background: rgba(8,8,8,0.93);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 21px; font-weight: 700; letter-spacing: 1px;
+    text-decoration: none; color: var(--text);
+  }
+  .logo em { color: var(--red); font-style: normal; }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase;
+    transition: color 0.2s; padding: 4px 0; border-bottom: 1px solid transparent;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); border-bottom-color: var(--red); }
+
+  /* PAGES */
+  .page { display: none; padding-top: 64px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero {
+    position: relative; min-height: calc(100vh - 64px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; overflow: hidden; padding: 0 24px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 60%, rgba(224,32,32,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 60px 60px; pointer-events: none;
+  }
+  .hero-watermark {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 220px; font-weight: 900; letter-spacing: 24px;
+    color: rgba(255,255,255,0.018); white-space: nowrap; pointer-events: none; user-select: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--red-dim); border: 1px solid var(--red-border);
+    color: var(--red); font-size: 10px; font-weight: 700; letter-spacing: 2.5px;
+    text-transform: uppercase; padding: 7px 18px; border-radius: 2px; margin-bottom: 32px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .pulse-dot {
+    width: 6px; height: 6px; background: var(--red); border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+  .hero-sub {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 400;
+    letter-spacing: 12px; color: var(--dim); text-transform: uppercase;
+    margin-bottom: 8px; animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(72px, 12vw, 130px); font-weight: 900;
+    line-height: 0.9; letter-spacing: 4px; text-transform: uppercase;
+    margin-bottom: 28px; animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-title .red { color: var(--red); }
+  .hero-desc {
+    color: var(--muted); font-size: 15px; max-width: 440px;
+    line-height: 1.8; margin-bottom: 40px; animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .hero-cta { animation: fadeUp 0.6s 0.4s ease both; }
+  .btn-discord {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--red); color: #fff; text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase; padding: 14px 36px;
+    border-radius: 2px; transition: background 0.2s, transform 0.15s; border: none; cursor: pointer;
+  }
+  .btn-discord:hover { background: #c41a1a; transform: translateY(-1px); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  /* STATS */
+  .stats-bar {
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(4,1fr);
+  }
+  .stat-item { padding: 32px 24px; text-align: center; border-right: 1px solid var(--border); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Barlow Condensed', sans-serif; font-size: 42px; font-weight: 900; color: #fff; line-height: 1; margin-bottom: 4px; }
+  .stat-num span { color: var(--red); }
+  .stat-label { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); }
+
+  /* NORMATIVAS */
+  .norm-page { padding: 0; }
+  .norm-hero {
+    padding: 60px 52px 48px; text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .norm-hero-wm {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-family: 'Barlow Condensed', sans-serif; font-size: 140px; font-weight: 900;
+    letter-spacing: 20px; color: rgba(255,255,255,0.02); white-space: nowrap; pointer-events: none;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 60px; font-weight: 900;
+    text-transform: uppercase; letter-spacing: 4px; margin-bottom: 12px; color: #fff;
+  }
+  .section-title em { color: var(--red); font-style: normal; }
+
+  .norm-body { padding: 48px 52px 80px; max-width: 920px; margin: 0 auto; }
+
+  .norm-search-wrap { position: relative; margin-bottom: 24px; }
+  .norm-search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--dim); font-size: 16px; pointer-events: none; }
+  .norm-search {
+    width: 100%; background: var(--bg1); border: 1px solid var(--border);
+    color: var(--text); font-family: 'Barlow', sans-serif; font-size: 14px;
+    padding: 13px 16px 13px 44px; border-radius: 3px; outline: none; transition: border-color 0.2s;
+  }
+  .norm-search::placeholder { color: var(--dim); }
+  .norm-search:focus { border-color: var(--red); }
+
+  .norm-cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .norm-cat {
+    background: transparent; border: 1px solid var(--border); color: var(--dim);
+    font-family: 'Barlow', sans-serif; font-size: 11px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase; padding: 7px 16px;
+    border-radius: 2px; cursor: pointer; transition: all 0.2s;
+  }
+  .norm-cat:hover { border-color: #333; color: var(--muted); }
+  .norm-cat.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+  .accordion { display: flex; flex-direction: column; gap: 8px; }
+  .acc-item { background: var(--bg1); border: 1px solid var(--border); border-radius: 3px; overflow: hidden; transition: border-color 0.2s; }
+  .acc-item.open { border-color: #272727; }
+  .acc-item.hidden { display: none; }
+  .acc-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; cursor: pointer; user-select: none; gap: 16px; }
+  .acc-header:hover { background: rgba(255,255,255,0.02); }
+  .acc-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
+  .acc-icon { width: 38px; height: 38px; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+  .acc-icon.red   { background: rgba(224,32,32,0.12); color: #e02020; }
+  .acc-icon.amber { background: rgba(239,159,39,0.12); color: #ef9f27; }
+  .acc-icon.blue  { background: rgba(55,138,221,0.12); color: #378add; }
+  .acc-icon.gray  { background: rgba(255,255,255,0.05); color: #888; }
+  .acc-icon.green { background: rgba(99,153,34,0.12); color: #639922; }
+  .acc-icon.purple{ background: rgba(160,100,240,0.12); color: #a064f0; }
+  .acc-titles { flex: 1; min-width: 0; }
+  .acc-title { font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #e8e8e8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .acc-sub { font-size: 12px; color: var(--dim); margin-top: 2px; }
+  .acc-meta { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .acc-count { font-size: 11px; font-weight: 600; letter-spacing: 1px; color: var(--dim); text-transform: uppercase; }
+  .acc-chevron { font-size: 14px; color: var(--dim); transition: transform 0.25s; }
+  .acc-item.open .acc-chevron { transform: rotate(180deg); }
+  .acc-body { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1); }
+  .acc-item.open .acc-body { max-height: 6000px; }
+  .acc-content { padding: 0 22px 22px; border-top: 1px solid #1a1a1a; }
+  .rule-list { list-style: none; padding-top: 10px; }
+  .rule { display: flex; gap: 12px; padding: 12px 14px; border-radius: 2px; transition: background 0.15s; }
+  .rule:hover { background: rgba(255,255,255,0.025); }
+  .rule-num { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; color: #2e2e2e; min-width: 28px; padding-top: 1px; }
+  .rule-text { font-size: 14px; color: #888; line-height: 1.75; }
+  .rule-text strong { color: #ddd; font-weight: 600; }
+  .rule-text em { color: #aaa; font-style: italic; }
+  .rule-text mark { background: rgba(224,32,32,0.22); color: #ff8888; border-radius: 2px; padding: 0 2px; }
+  .rule-example { display: block; margin-top: 6px; padding: 8px 12px; background: rgba(255,255,255,0.03); border-left: 2px solid #2a2a2a; border-radius: 0 2px 2px 0; font-size: 13px; color: #666; font-style: italic; }
+  .rule-example.bad { border-left-color: rgba(224,32,32,0.4); }
+
+  /* Sanciones especiales */
+  .sancion-list { list-style: none; padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .sancion-item { display: flex; align-items: flex-start; gap: 14px; padding: 14px 16px; background: rgba(255,255,255,0.02); border-radius: 3px; border-left: 3px solid var(--border); }
+  .sancion-item.s1 { border-left-color: #555; }
+  .sancion-item.s2 { border-left-color: #ef9f27; }
+  .sancion-item.s3 { border-left-color: #e07020; }
+  .sancion-item.s4 { border-left-color: #e04040; }
+  .sancion-item.s5 { border-left-color: #e02020; }
+  .sancion-num { font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 900; color: #333; min-width: 32px; line-height: 1; padding-top: 2px; }
+  .sancion-body {}
+  .sancion-title { font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #ddd; margin-bottom: 2px; }
+  .sancion-desc { font-size: 13px; color: #666; }
+
+  .no-results { text-align: center; padding: 56px 0; color: var(--dim); font-size: 14px; display: none; }
+  .no-results i { font-size: 36px; display: block; margin-bottom: 14px; color: #2a2a2a; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 32px 52px; display: flex; align-items: center; justify-content: space-between; }
+  .footer-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; color: #333; }
+  .footer-logo span { color: var(--red); }
+  .footer-text { font-size: 12px; color: #2e2e2e; letter-spacing: 1px; text-transform: uppercase; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 11px; color: #333; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+  .footer-links a:hover { color: var(--muted); }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: #222; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #333; }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="logo" href="#" onclick="showPage('inicio');return false;">BahiaBlanca<em>Community</em></a>
+  <ul class="nav-links">
+    <li><a href="#" id="nav-inicio" class="active" onclick="showPage('inicio');return false;">Inicio</a></li>
+    <li><a href="#" id="nav-normativas" onclick="showPage('normativas');return false;">Normativas</a></li>
+  </ul>
+</nav>
+
+<!-- INICIO -->
+<div class="page active" id="page-inicio">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-watermark">BBC</div>
+    <div class="hero-badge"><span class="pulse-dot"></span> Servidor en Desarrollo &nbsp;·&nbsp; FiveM Roleplay</div>
+    <p class="hero-sub">Bienvenido</p>
+    <h1 class="hero-title"><span class="red">BAHIA</span>&nbsp;<span style="color:#fff">BLANCA</span></h1>
+    <p class="hero-desc">La comunidad de roleplay más inmersiva y exigente. Construye tu historia, define tu legado y vive experiencias únicas en nuestro universo.</p>
+    <div class="hero-cta">
+      <a class="btn-discord" href="https://discord.gg/kZRMpbKEH8" target="_blank">
+        <i class="ti ti-brand-discord"></i> Únete a Discord
+      </a>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">En <span>Dev</span></div><div class="stat-label">Estado del servidor</div></div>
+    <div class="stat-item"><div class="stat-num">FiveM</div><div class="stat-label">Plataforma</div></div>
+    <div class="stat-item"><div class="stat-num"><span>2025</span></div><div class="stat-label">Año de fundación</div></div>
+    <div class="stat-item"><div class="stat-num">RP <span>·</span> ES</div><div class="stat-label">Modalidad</div></div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">BahiaBlanca<span>Community</span></div>
+    <div class="footer-text">© 2025 — Todos los derechos reservados</div>
+    <div class="footer-links">
+      <a onclick="showPage('normativas')">Normativas</a>
+      <a href="https://discord.gg/kZRMpbKEH8" target="_blank">Discord</a>
+    </div>
+  </footer>
+</div>
+
+<!-- NORMATIVAS -->
+<div class="page norm-page" id="page-normativas">
+  <div class="norm-hero">
+    <div class="norm-hero-wm">NORMATIVAS</div>
+    <div class="hero-badge" style="margin-bottom:20px"><span class="pulse-dot"></span> Servidor en Desarrollo &nbsp;·&nbsp; FiveM Roleplay</div>
+    <h1 class="section-title">NORMAS DE LA <em>COMUNIDAD</em></h1>
+    <p style="color:var(--muted);font-size:15px;max-width:520px;margin:0 auto;line-height:1.8">
+      Lee y respeta las normativas del servidor. Son la base para una experiencia de roleplay inmersiva y justa para todos.
+    </p>
+  </div>
+
+  <div class="norm-body">
+    <div class="norm-search-wrap">
+      <i class="ti ti-search norm-search-icon"></i>
+      <input class="norm-search" id="norm-search" type="text" placeholder="Buscar en todas las normativas..." autocomplete="off" />
+    </div>
+
+    <div class="norm-cats" id="norm-cats">
+      <button class="norm-cat active" data-cat="all">Todas</button>
+      <button class="norm-cat" data-cat="general">General</button>
+      <button class="norm-cat" data-cat="sanciones">Sanciones</button>
+    </div>
+
+    <div class="accordion" id="accordion"></div>
+    <div class="no-results" id="no-results">
+      <i class="ti ti-search-off"></i>
+      No se encontraron normativas para "<span id="search-term"></span>"
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">BahiaBlanca<span>Community</span></div>
+    <div class="footer-text">© 2025 — Todos los derechos reservados</div>
+    <div class="footer-links">
+      <a onclick="showPage('inicio')">Inicio</a>
+      <a href="https://discord.gg/kZRMpbKEH8" target="_blank">Discord</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo(0, 0);
+  if (id === 'normativas') initNormativas();
+}
+
+const NORMS = [
+  {
+    id: 'general', cat: 'general',
+    icon: 'ti-book', iconClass: 'red',
+    title: 'Normativa General',
+    subtitle: 'Reglas fundamentales del servidor y del rol',
+    rules: [
+      {
+        t: 'IC (In Character)',
+        d: 'Significa <strong>"en personaje"</strong>. Todo lo que tu personaje dice, hace o piensa dentro del mundo del rol.',
+        ex: 'Ejemplo: Mi personaje saca su espada y se enfrenta al enemigo.', bad: false
+      },
+      {
+        t: 'OOC (Out of Character)',
+        d: 'Significa <strong>"fuera de personaje"</strong>. Es cuando hablas como tú mismo, no como tu personaje.',
+        ex: 'Ejemplo: (OOC) Me desconecto en 10 minutos, tengo que cenar.', bad: false
+      },
+      {
+        t: 'MetaGaming',
+        d: 'Usar información OOC dentro del juego IC. <strong>Es una falta grave</strong> en la mayoría de comunidades.',
+        ex: 'Ejemplo incorrecto: Leer en un chat OOC que alguien va a robar un banco y luego ir IC a detenerlo, aunque tu personaje no tenía forma de saberlo.', bad: true
+      },
+      {
+        t: 'PowerGaming',
+        d: 'Realizar acciones irreales o forzadas que rompen la lógica del rol o abusan de las mecánicas del juego. También incluye forzar situaciones sin permitir reacción al otro jugador. <strong>Está prohibido y será sancionado.</strong>',
+        ex: '', bad: false
+      },
+      {
+        t: 'Character Kill (CK)',
+        d: 'Es la <strong>muerte permanente</strong> de un personaje. No está permitido transferir dinero, vehículos, objetos ni propiedades antes de un CK, ya que se considera evasión de consecuencias y puede ser sancionado.',
+        ex: '', bad: false
+      },
+      {
+        t: 'DeathMatch (DM)',
+        d: 'Matar a otro jugador <strong>sin motivo o desarrollo de rol</strong>. Está severamente sancionado por la administración.',
+        ex: '', bad: false
+      },
+      {
+        t: 'Revenge Kill (RK)',
+        d: 'Buscar venganza o matar a quien te mató anteriormente tras respawnear. <strong>Está estrictamente prohibido</strong> y severamente sancionado por administración. Tras morir, tu personaje pierde los recuerdos del conflicto.',
+        ex: '', bad: false
+      },
+      {
+        t: 'Vehicle DeathMatch (VDM)',
+        d: 'Atropellar a otro jugador con un vehículo <strong>sin motivo de rol válido</strong>. Está gravemente sancionado por la administración.',
+        ex: '', bad: false
+      },
+      {
+        t: 'Rol de entorno',
+        d: 'Consiste en tener en cuenta las <strong>condiciones del lugar</strong> donde estás actuando (testigos, cámaras, luz, ruido, policía, etc.).',
+        ex: '', bad: false
+      },
+      {
+        t: 'IDP (Inicio del Desarrollo del Personaje)',
+        d: 'Se requiere rol previo, coherente y progresivo antes de realizar acciones como asaltos, secuestros o asesinatos. <strong>Sin IDP, el rol puede considerarse inválido.</strong>',
+        ex: '', bad: false
+      },
+      {
+        t: 'Situación',
+        d: 'Debe haber una situación previa y razonada que justifique cualquier acción conflictiva. <strong>Saltarse este paso o inventar motivos IC sin desarrollo es motivo de sanción.</strong>',
+        ex: '', bad: false
+      },
+      {
+        t: 'Backstory Drop (BD)',
+        d: 'No está permitido usar información del pasado de tu personaje como justificación IC <strong>si no ha sido desarrollada dentro del rol</strong> y conocida por los demás personajes.',
+        ex: '', bad: false
+      },
+      {
+        t: 'Valoración de vida',
+        d: 'Valorar tu vida es una decisión personal. Sin embargo, si decides no hacerlo, debes asumir las consecuencias dentro del rol, incluyendo un posible CK. En estos casos, cualquier jugador podrá abrir un ticket y adjuntar un clip como prueba. El staff revisará la situación y, si considera que no valoraste adecuadamente tu vida, podrá aceptar el CK, <strong>pero la decisión final siempre recae en la administración</strong>. Además, si esta conducta se repite o es considerada especialmente grave, el jugador podrá recibir sanciones administrativas adicionales. <strong>Valorar la vida de terceros es obligatorio en todo momento.</strong> No hacerlo se considera una falta grave.',
+        ex: '', bad: false
+      },
+      {
+        t: 'Rolear heridas',
+        d: 'Si has estado involucrado en un conflicto, <strong>no está permitido abandonar el hospital</strong> como si nada hubiera ocurrido e ir directamente a buscar venganza. Recuerda que tienes una herida que acaba de ser tratada.',
+        ex: '', bad: false
+      },
+      {
+        t: 'Evadir rol y cortar rol',
+        d: 'Evadir o cortar rol intencionadamente está prohibido, incluyendo desconectarse, alejarse sin motivo o ignorar interacciones. Todo rol iniciado debe completarse con coherencia. Si hay problemas técnicos o personales, notifícalo al staff mediante ticket. <strong>Cortar rol sin justificación es una falta grave y puede ser sancionado.</strong>',
+        ex: '', bad: false
+      },
+      {
+        t: 'Rol sensible',
+        d: 'Cualquier tipo de rol sensible deberá ser acordado previamente entre ambas partes involucradas. Se recomienda notificarlo mediante un ticket al staff antes de llevarlo a cabo. <strong>No está permitido bajo ninguna circunstancia el rol sensible de índole sexual</strong>, siendo motivo de sanción inmediata. Esperar siempre a que el rol termine para realizar aclaraciones.',
+        ex: '', bad: false
+      },
+      {
+        t: 'FairPlay',
+        d: 'El FairPlay implica jugar de forma limpia, priorizando el disfrute del rol por encima del deseo de ganar o sacar ventaja. Todos los jugadores deben actuar con coherencia y respeto. <em>Ejemplos de malas prácticas: persecución injusta (una moto que entra en un callejón inaccesible para vehículos policiales) o rol sin oportunidad (una facción secuestra al líder enemigo sin dar opción de rescate o contrajuego).</em> Estas acciones serán sancionadas según su gravedad.',
+        ex: '', bad: false
+      },
+      {
+        t: 'AFK',
+        d: 'Estar AFK durante una escena de rol está <strong>prohibido</strong>. Si necesitas ausentarte, evita hacerlo en medio de una situación activa y en lugares públicos. En caso de urgencia, notifícalo al staff mediante un /ooc o mensaje en el canal correspondiente. <strong>Permanecer AFK en dichas situaciones puede acarrear sanciones administrativas.</strong>',
+        ex: '', bad: false
+      },
+      {
+        t: 'Rol Ajeno',
+        d: 'El rol ajeno ocurre cuando un jugador interviene en la historia, acciones o decisiones de otro personaje sin su consentimiento o sin una interacción previa. Está permitido cuando ambas partes participan activamente en la escena. <strong>No está permitido</strong> cuando se fuerza una acción sin dar oportunidad de reacción, se manipula el comportamiento de otro personaje sin consentimiento o se afecta a un personaje fuera de una interacción activa.',
+        ex: '', bad: false
+      },
+      {
+        t: 'Bugs y Fallos',
+        d: 'El uso intencional de bugs, glitches o fallos del juego para obtener ventajas está <strong>estrictamente prohibido</strong>. Los jugadores que hagan uso de estos bugs podrán ser sancionados. En caso de encontrar un bug, se recomienda reportarlo inmediatamente al staff.',
+        ex: '', bad: false
+      },
+      {
+        t: 'Uso de Programas Externos',
+        d: 'Está <strong>estrictamente prohibido</strong> utilizar cualquier programa externo, software o herramienta que otorgue ventajas injustas o interfiera con el correcto funcionamiento del juego. Esto incluye: cheats, hacks, bots, mods no autorizados y macros. El uso de estos programas será sancionado severamente, incluyendo expulsión o baneo permanente.',
+        ex: '', bad: false
+      },
+      {
+        t: 'Crosshair (Punto de Mira)',
+        d: 'El uso de crosshair o punto de mira <strong>no está permitido</strong> dentro del servidor, ya que otorga ventajas injustas y rompe la inmersión del rol. Su uso será sancionado conforme a las normas de FairPlay y PowerGaming.',
+        ex: '', bad: false
+      },
+      {
+        t: 'Limitación de Vehículos',
+        d: 'Una vez que un vehículo <strong>pinche dos ruedas</strong>, no podrá continuar conduciéndose de forma normal. El conductor deberá detenerse y no podrá seguir circulando hasta que la rueda sea reparada o cambiada. Ignorar esta regla se considera <strong>FailRP</strong> y puede ser sancionado.',
+        ex: '', bad: false
+      },
+      {
+        t: 'Reportes',
+        d: 'Los reportes deben realizarse únicamente a través de los <strong>canales oficiales</strong> del servidor (sistema de tickets o canal designado). Al hacer un reporte, proporciona información clara, precisa y, si es posible, pruebas como clips o capturas. No habrá interacción IC con el staff respecto a los reportes; toda comunicación debe ser OOC. <strong>El uso indebido de reportes</strong> (sin motivos válidos o con información falsa) puede ser sancionado.',
+        ex: '', bad: false
+      },
+    ]
+  },
+  {
+    id: 'sanciones', cat: 'sanciones',
+    icon: 'ti-gavel', iconClass: 'blue',
+    title: 'Sanciones',
+    subtitle: 'Sistema de strikes y penalizaciones administrativas',
+    special: 'sanciones',
+    rules: []
+  },
+  {
+    id: 'vacio', cat: 'general',
+    icon: 'ti-scale', iconClass: 'gray',
+    title: 'Vacío Legal de la Normativa',
+    subtitle: 'Situaciones no contempladas expresamente',
+    rules: [
+      {
+        t: 'Decisión del staff',
+        d: 'En caso de que una situación o comportamiento no esté específicamente contemplado en estas normas, el staff tomará decisiones basadas en el <strong>sentido común, la equidad y el bienestar general</strong> del servidor. Estas decisiones serán finales y obligatorias para todos los jugadores.',
+        ex: '', bad: false
+      },
+      {
+        t: 'Espíritu del rol',
+        d: 'Se recomienda a los usuarios <strong>respetar siempre el espíritu del rol</strong> y las normas generales para evitar conflictos o sanciones.',
+        ex: '', bad: false
+      },
+    ]
+  },
+];
+
+const STRIKES = [
+  { n:'1', label:'1 Strike', desc:'Advertencia oficial y aviso por ticket. Primer llamado de atención.', cls:'s1' },
+  { n:'2', label:'2 Strikes', desc:'Baneo de 3 días o baneo temporal. Se considera falta grave.', cls:'s2' },
+  { n:'3', label:'3 Strikes', desc:'Baneo de 7 días o baneo temporal. Reincidencia grave.', cls:'s3' },
+  { n:'4', label:'4 Strikes', desc:'Baneo de 15 días o baneo temporal. Evaluación según gravedad.', cls:'s4' },
+  { n:'5', label:'5 Strikes', desc:'Baneo permanente. Caso extremo, sanción definitiva.', cls:'s5' },
+];
+
+function hl(text, q) {
+  if (!q) return text;
+  const esc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return text.replace(new RegExp(`(${esc})`, 'gi'), '<mark>$1</mark>');
+}
+
+function renderRules(rules, q) {
+  return rules.map((r, i) => {
+    const exHtml = r.ex ? `<span class="rule-example${r.bad?' bad':''}">${hl(r.ex, q)}</span>` : '';
+    return `<li class="rule">
+      <span class="rule-num">${String(i+1).padStart(2,'0')}</span>
+      <span class="rule-text"><strong>${hl(r.t, q)}</strong> — ${hl(r.d, q)}${exHtml}</span>
+    </li>`;
+  }).join('');
+}
+
+function renderSanciones() {
+  return `<ul class="sancion-list">
+    ${STRIKES.map(s => `
+      <li class="sancion-item ${s.cls}">
+        <div class="sancion-num">${s.n}</div>
+        <div class="sancion-body">
+          <div class="sancion-title">${s.label}</div>
+          <div class="sancion-desc">${s.desc}</div>
+        </div>
+      </li>
+    `).join('')}
+  </ul>`;
+}
+
+function buildAccordion(q = '', cat = 'all') {
+  const noRes = document.getElementById('no-results');
+  let anyVisible = false;
+
+  NORMS.forEach(s => {
+    const el = document.getElementById('acc-' + s.id);
+    if (!el) return;
+    const catOk = cat === 'all' || cat === s.cat;
+
+    if (!catOk) { el.classList.add('hidden'); return; }
+
+    if (s.special === 'sanciones') {
+      const searchMatch = !q || 'sanciones strikes baneo advertencia'.includes(q.toLowerCase());
+      if (!searchMatch) { el.classList.add('hidden'); return; }
+      anyVisible = true;
+      el.classList.remove('hidden');
+      el.querySelector('.rule-list').innerHTML = renderSanciones();
+      el.querySelector('.acc-count').textContent = '5 niveles';
+      return;
+    }
+
+    const lq = q.toLowerCase();
+    const matched = s.rules.filter(r =>
+      !lq || r.t.toLowerCase().includes(lq) || r.d.replace(/<[^>]*>/g,'').toLowerCase().includes(lq)
+    );
+    if (lq && matched.length === 0) { el.classList.add('hidden'); return; }
+    const displayRules = lq ? matched : s.rules;
+    anyVisible = true;
+    el.classList.remove('hidden');
+    el.querySelector('.rule-list').innerHTML = renderRules(displayRules, q);
+    el.querySelector('.acc-count').textContent = displayRules.length + ' regla' + (displayRules.length !== 1 ? 's' : '');
+  });
+
+  noRes.style.display = anyVisible ? 'none' : 'block';
+  if (!anyVisible) document.getElementById('search-term').textContent = q;
+}
+
+function initNormativas() {
+  const acc = document.getElementById('accordion');
+  if (acc.children.length) return;
+
+  NORMS.forEach(s => {
+    const div = document.createElement('div');
+    div.className = 'acc-item';
+    div.id = 'acc-' + s.id;
+
+    const bodyContent = s.special === 'sanciones'
+      ? `<ul class="rule-list">${renderSanciones()}</ul>`
+      : `<ul class="rule-list">${renderRules(s.rules, '')}</ul>`;
+
+    const countLabel = s.special === 'sanciones' ? '5 niveles' : s.rules.length + ' regla' + (s.rules.length !== 1 ? 's' : '');
+
+    div.innerHTML = `
+      <div class="acc-header">
+        <div class="acc-left">
+          <div class="acc-icon ${s.iconClass}"><i class="ti ${s.icon}"></i></div>
+          <div class="acc-titles">
+            <div class="acc-title">${s.title}</div>
+            <div class="acc-sub">${s.subtitle}</div>
+          </div>
+        </div>
+        <div class="acc-meta">
+          <span class="acc-count">${countLabel}</span>
+          <i class="ti ti-chevron-down acc-chevron"></i>
+        </div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-content">
+          ${bodyContent}
+        </div>
+      </div>
+    `;
+    div.querySelector('.acc-header').addEventListener('click', () => div.classList.toggle('open'));
+    acc.appendChild(div);
+  });
+
+  let activeCat = 'all';
+  document.getElementById('norm-cats').addEventListener('click', e => {
+    const btn = e.target.closest('.norm-cat');
+    if (!btn) return;
+    document.querySelectorAll('.norm-cat').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
+    buildAccordion(document.getElementById('norm-search').value, activeCat);
+  });
+
+  let timer;
+  document.getElementById('norm-search').addEventListener('input', e => {
+    clearTimeout(timer);
+    timer = setTimeout(() => buildAccordion(e.target.value, activeCat), 180);
+  });
+}
+</script>
+</body>
+</html>
